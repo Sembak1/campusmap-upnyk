@@ -72,6 +72,7 @@
       <div class="nav-section-label">Menu</div>
       <button id="navMap" class="nav-item active" type="button"><span class="nav-icon" data-icon="map"></span>Peta Interaktif</button>
       <button id="navDirectory" class="nav-item" type="button"><span class="nav-icon" data-icon="list"></span>Direktori Fasilitas</button>
+      <button id="navExplore" class="nav-item" type="button"><span class="nav-icon" data-icon="locate"></span>Eksplorasi Lokasi</button>
       <button id="navAssistant" class="nav-item" type="button"><span class="nav-icon" data-icon="chat"></span>Campus Assistant</button>
     </nav>
 
@@ -164,6 +165,61 @@
         </div>
       </section>
 
+      <!-- ===== Eksplorasi Lokasi & Analisis Geospasial ===== -->
+      <section id="viewExplore" class="view" aria-label="Eksplorasi lokasi dan analisis geospasial">
+        <div class="explore-wrap">
+          <div class="explore-heading">
+            <div>
+              <span class="explore-kicker">CAMPUS LOCATION INTELLIGENCE</span>
+              <h2>Eksplorasi Lokasi Kampus</h2>
+              <p>Temukan fasilitas terdekat dan pahami cakupan data lokasi Kampus 1 Condongcatur dan Kampus 2 Babarsari.</p>
+            </div>
+            <button id="exploreLocate" class="explore-primary" type="button"><span data-icon="locate" data-icon-size="16"></span> Gunakan Lokasi Saya</button>
+          </div>
+
+          <div class="explore-toolbar">
+            <label>Kampus
+              <select id="exploreCampus">
+                <option value="all">Semua Kampus</option>
+                <option value="campus1">Kampus 1 – Condongcatur</option>
+                <option value="campus2">Kampus 2 – Babarsari</option>
+              </select>
+            </label>
+            <label>Jangkauan pencarian
+              <select id="exploreRadius">
+                <option value="250">250 meter</option>
+                <option value="500" selected>500 meter</option>
+                <option value="1000">1 kilometer</option>
+                <option value="2000">2 kilometer</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="exploreStatus" class="explore-status" role="status">Aktifkan lokasi untuk melihat fasilitas terdekat dari posisi Anda. Lokasi hanya digunakan di browser untuk menghitung jarak.</div>
+
+          <div class="explore-metrics">
+            <article class="explore-metric"><span>Total fasilitas</span><strong id="exTotal">–</strong><small>Di kampus terpilih</small></article>
+            <article class="explore-metric"><span>Koordinat terverifikasi</span><strong id="exLocated">–</strong><small id="exLocatedPct">–</small></article>
+            <article class="explore-metric"><span>Belum memiliki titik</span><strong id="exMissing">–</strong><small>Perlu pemetaan lanjutan</small></article>
+            <article class="explore-metric"><span>Fasilitas dalam jangkauan</span><strong id="exNearby">–</strong><small id="exNearbyLabel">Menunggu lokasi pengguna</small></article>
+          </div>
+
+          <div class="explore-columns">
+            <section class="explore-panel">
+              <div class="explore-panel-head"><div><h3>Fasilitas Terdekat</h3><p>Diurutkan berdasarkan jarak garis lurus dari lokasi Anda.</p></div><span class="explore-chip" id="exRadiusLabel">Radius 500 m</span></div>
+              <div id="exploreNearbyList" class="explore-nearby-list"><div class="explore-empty">Belum ada lokasi pengguna. Tekan tombol “Gunakan Lokasi Saya” untuk memulai pencarian.</div></div>
+            </section>
+            <section class="explore-panel">
+              <div class="explore-panel-head"><div><h3>Cakupan Data Geospasial</h3><p>Kelengkapan koordinat fasilitas berdasarkan data CampusMap.</p></div></div>
+              <div id="exploreCoverage" class="explore-coverage"></div>
+              <div class="explore-category-head">Sebaran kategori fasilitas</div>
+              <div id="exploreCategories" class="explore-categories"></div>
+              <p class="explore-footnote">Status “terverifikasi” mengikuti penandaan pada dataset proyek. Data tanpa koordinat tidak digunakan untuk perhitungan jarak. Hasil Haversine merupakan jarak lurus, bukan estimasi waktu tempuh atau rute jalan.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
       <!-- ===== Campus Assistant ===== -->
       <section id="viewAssistant" class="view" aria-label="Campus Assistant">
         <div class="assistant-wrap">
@@ -221,6 +277,7 @@
 <!-- Modul -->
 <script src="js/modules/campusManager.js"></script>
 <script src="js/modules/map.js"></script>
+<script src="js/modules/explore.js"></script>
 <script src="js/modules/assistant.js"></script>
 
 <!-- Aplikasi utama -->

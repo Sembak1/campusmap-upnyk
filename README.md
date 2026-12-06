@@ -61,3 +61,21 @@ Edit `js/data/facilities.js`. Setiap entri memiliki `id`, `name`, `category`, `d
 - UPA Perpustakaan <https://perpus.upnyk.ac.id/> · UPA Laboratorium Terpadu <https://labterpadu.upnyk.ac.id/> · Fasilitas Sistem Informasi FTI <https://si.upnyk.ac.id/fasilitas>
 - Panduan Akademik FISIP 2023–2024 (ab.upnyk.ac.id)
 - Peta dasar: © OpenStreetMap contributors, © CARTO, Esri.
+
+
+## Modul Eksplorasi Lokasi (LBS & Geospatial)
+
+CampusMap menyediakan halaman **Eksplorasi Lokasi** yang berfokus pada kebutuhan pencarian fasilitas kampus:
+
+- **Nearby Facilities**: meminta lokasi perangkat melalui Geolocation API, lalu mengurutkan fasilitas berkoordinat berdasarkan jarak terdekat.
+- **Radius pencarian**: menyaring fasilitas dalam jangkauan 250 m, 500 m, 1 km, atau 2 km.
+- **Petunjuk arah**: membuka tujuan fasilitas melalui tautan Google Maps yang tersedia pada data.
+- **Data coverage**: merangkum jumlah fasilitas yang memiliki koordinat dan yang belum memiliki koordinat, untuk semua kampus atau kampus tertentu.
+- **Category distribution**: merangkum jumlah fasilitas per kategori berdasarkan dataset yang sama.
+
+### Batasan analisis
+
+- Jarak dihitung menggunakan rumus Haversine (jarak garis lurus), bukan jarak tempuh jalan.
+- Daftar fasilitas terdekat hanya memuat data dengan status koordinat `verified`, mengikuti `CampusData.hasPoint`.
+- Fasilitas tanpa koordinat tetap tercatat dalam direktori dan statistik kelengkapan, tetapi tidak diberi titik lokasi rekaan.
+- Akses Geolocation API memerlukan izin pengguna dan umumnya berjalan pada HTTPS atau localhost.

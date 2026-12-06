@@ -69,6 +69,7 @@ const CampusApp = (() => {
     buildCategoryControls();
 
     CampusMap.init();
+    CampusExplore.init();
 
     bindCampusSwitcher();
     bindNavigation();
@@ -181,13 +182,14 @@ const CampusApp = (() => {
   function bindNavigation() {
     $('navMap').addEventListener('click', () => showView('viewMap'));
     $('navDirectory').addEventListener('click', () => { showView('viewDirectory'); renderDirectory(); });
+    $('navExplore').addEventListener('click', () => { showView('viewExplore'); CampusExplore.render(); });
     $('navAssistant').addEventListener('click', () => { showView('viewAssistant'); $('chatInput').focus({ preventScroll: true }); });
     $('headerAssistant').addEventListener('click', () => $('navAssistant').click());
     $('menuToggle').addEventListener('click', toggleSidebar);
     $('sidebarOverlay').addEventListener('click', closeSidebar);
   }
 
-  const VIEW_NAV = { viewMap: 'navMap', viewDirectory: 'navDirectory', viewAssistant: 'navAssistant' };
+  const VIEW_NAV = { viewMap: 'navMap', viewDirectory: 'navDirectory', viewExplore: 'navExplore', viewAssistant: 'navAssistant' };
 
   function showView(viewId) {
     document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === viewId));

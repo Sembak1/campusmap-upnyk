@@ -327,7 +327,12 @@ mark { background: var(--gold-soft); color: inherit; border-radius: 3px; padding
 .content-area { flex: 1; min-height: 0; position: relative; outline: none; }
 .view { display: none; position: absolute; inset: 0; }
 .view.active { display: block; }
-#viewDirectory, #viewAssistant { overflow-y: auto; }
+#viewDirectory, #viewAssistant, #viewExplore {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
 
 /* =====================
    6. PETA & KONTROL
